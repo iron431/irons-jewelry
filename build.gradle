@@ -3,6 +3,7 @@ plugins {
     id 'idea'
     id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.141'
+    id 'me.modmuss50.mod-publish-plugin' version '2.1.1'
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -124,7 +125,6 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
-    // compileOnly "io.redspace:irons_spellbooks:${minecraft_version}-${spellbooks_version}:api"
 
     // Required     /////////////////////////////////////////////////////////////////
     implementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
@@ -139,9 +139,6 @@ dependencies {
 
     // Testing      /////////////////////////////////////////////////////////////////
     // localRuntime "curse.maven:ato-405593:5500624"
-
-    //    localRuntime "io.redspace:irons_spellbooks:${minecraft_version}-${spellbooks_version}"
-    //    localRuntime "curse.maven:playeranimator-658587:6024462"
 
     //    localRuntime "dev.shadowsoffire:ApothicAttributes:${minecraft_version}-${attribute_lib_version}"
     //    localRuntime "dev.shadowsoffire:Placebo:${minecraft_version}-${placebo_version}"
@@ -161,7 +158,6 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_authors            : mod_authors,
             mod_description        : mod_description,
             attribute_lib_version  : attribute_lib_version,
-            spellbooks_version     : spellbooks_version,
             atlas_api_version      : atlas_api_version,
             jei_version            : jei_version,
             curios_version         : curios_version,
@@ -214,6 +210,38 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+publishMods {
+    def loader = "neoforge"
+    def projectCurseforge = "1101111"
+    def projectModrinth = "cTagjDuu"
+    def slug = "irons-jewelry"
+
+    displayName = "${mod_name} ${mod_version}"
+    changelog = "https://ironsjewelry.wiki"
+    // STABLE | BETA | ALPHA
+    type = STABLE
+    modLoaders.add(loader)
+    file = tasks.jar.archiveFile
+
+    curseforge {
+        accessToken = System.getenv("CURSEFORGE_PUBLISH")
+        projectId = projectCurseforge
+        projectSlug = slug
+        minecraftVersions.add(minecraft_version)
+        client = true
+        server = true
+    }
+    modrinth {
+        accessToken = System.getenv("MODRINTH_PUBLISH")
+        projectId = projectModrinth
+        minecraftVersions.add(minecraft_version)
+        environment = CLIENT_AND_SERVER
+        requires("curios")
+        requires("atlas-api")
+        requires("irons-lib")
+    }
 }
 
 // IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.

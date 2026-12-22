@@ -208,9 +208,6 @@ public class JewelcraftingStationMenu extends AbstractContainerMenu {
             }
 
             slot.onTake(pPlayer, baseItemTryingToMove);
-            if (index == 0) {
-                pPlayer.drop(baseItemTryingToMove, false);
-            }
         }
 
         return tryingToMoveCopy;

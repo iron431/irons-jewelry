@@ -489,7 +489,7 @@ public class JewelryDataRegistryGenerator {
         ));
         EXAMPLE = bootstrap.register(materialKey(IronsJewelry.id("example")), new MaterialDefinition(
                 "material.irons_jewelry.example",
-                Ingredient.of(Items.BARRIER),
+                Optional.empty(),
                 IronsJewelry.id("palettes/silver"),
                 Map.of(),
                 1.0

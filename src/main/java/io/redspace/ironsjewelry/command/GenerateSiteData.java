@@ -14,8 +14,6 @@ import io.redspace.ironsjewelry.registry.AssetHandlerRegistry;
 import io.redspace.ironsjewelry.registry.IronsJewelryRegistries;
 import io.redspace.ironsjewelry.registry.ItemRegistry;
 import io.redspace.ironsjewelry.utils.JewelryModTags;
-// ISS stub: commented until compileOnly dep is wired
-// import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import it.unimi.dsi.fastutil.ints.Int2IntMap;
 import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import net.minecraft.client.Minecraft;
@@ -655,9 +653,6 @@ public class GenerateSiteData {
         }
         image.writeToFile(filePath);
     }
-
-    // ISS stub: commented until compileOnly dep is wired
-    // private static List<String> processUniqueInfo(AbstractSpell spell) { ... }
 
     public static String handleCapitalization(String input) {
         return Arrays.stream(input.split("[ |_]"))
