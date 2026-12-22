@@ -14,7 +14,6 @@ import io.redspace.ironsjewelry.registry.AssetHandlerRegistry;
 import io.redspace.ironsjewelry.registry.IronsJewelryRegistries;
 import io.redspace.ironsjewelry.registry.ItemRegistry;
 import io.redspace.ironsjewelry.utils.JewelryModTags;
-import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import it.unimi.dsi.fastutil.ints.Int2IntMap;
 import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import net.minecraft.client.Minecraft;
@@ -643,29 +642,6 @@ public class GenerateSiteData {
             Files.createFile(filePath);
         }
         image.writeToFile(filePath);
-    }
-
-    private static List<String> processUniqueInfo(AbstractSpell spell) {
-        List<String> text = new ArrayList<>();
-        var uniqueInfoMin = spell.getUniqueInfo(spell.getMinLevel(), null);
-        var uniqueInfoMax = spell.getUniqueInfo(spell.getMaxLevel(), null);
-        for (int i = 0; i < uniqueInfoMax.size(); i++) {
-            var splitMin = uniqueInfoMin.get(i).getString().split(" ");
-            var splitMax = uniqueInfoMax.get(i).getString().split(" ");
-            int k = -1;
-            for (int j = 0; j < splitMin.length; j++) {
-                if (splitMin[j].matches("\\d\\.?\\d*(s|m|%)*")) {
-                    k = j;
-                    break;
-                }
-            }
-            if (k >= 0 && !splitMin[k].equals(splitMax[k])) {
-                text.add(String.format(uniqueInfoMin.get(i).getString().replaceFirst(splitMin[k], "%s"), String.format("%s-%s", splitMin[k], splitMax[k])));
-            } else {
-                text.add(uniqueInfoMin.get(i).getString());
-            }
-        }
-        return text;
     }
 
     public static String handleCapitalization(String input) {
