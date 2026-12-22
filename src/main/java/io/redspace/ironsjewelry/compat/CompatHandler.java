@@ -3,18 +3,13 @@ package io.redspace.ironsjewelry.compat;
 import io.redspace.ironsjewelry.core.CooldownHandler;
 import net.neoforged.fml.ModList;
 
-import java.util.Map;
-
 public class CompatHandler {
-    private static final Map<String, Runnable> MOD_MAP = Map.of(
-            "irons_spellbooks", () -> CooldownHandler.INSTANCE = new ISSCooldownHandler()
-    );
-
     public static void init() {
-        MOD_MAP.forEach((modid, supplier) -> {
-            if (ModList.get().isLoaded(modid)) {
-                supplier.run();
-            }
-        });
+        // Iron's Spells 4.x loads both mods, and its cooldown attribute belongs to skillcasting
+        if (ModList.get().isLoaded("skillcasting")) {
+            CooldownHandler.INSTANCE = new SkillcastingCooldownHandler();
+        } else if (ModList.get().isLoaded("irons_spellbooks")) {
+            CooldownHandler.INSTANCE = new ISSCooldownHandler();
+        }
     }
 }
